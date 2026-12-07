@@ -137,7 +137,15 @@ python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --a
 
 Beide Arme verwenden denselben Datensplit. FATE erhält die bereits ausgerichteten und vorverarbeiteten Merkmalsblöcke. Der Labelhalter übernimmt die Gastrolle und bekommt als einziger Worker die Trainingslabels. Der Benchmark startet die Worker auf demselben Rechner. Der übergeordnete Prozess hat Zugriff auf beide Blöcke und das gespeicherte Modellbündel enthält beide Rollenmodelle. Zeiten des FATE-Aufrufs werden im jeweiligen Fit- und Inferenzereignis gemessen. Kommunikationsbytes sind noch offen. XGBoost und FATE verwenden unterschiedliche Voreinstellungen für Baumdetails. Der Vergleich hält die explizit gesetzte Baumzahl, Tiefe und Lernrate gleich.
 
-Am 02.12.2026 liefen Training und Testinferenz auf Wisconsin mit FATE 2.2.0 unter Windows und Python 3.11.9 durch. Der Lauf verwendete Seed 42, einen Baum und Maximaltiefe 2. Das in einem neuen Python-Prozess geladene Modell reproduzierte alle 114 Testvorhersagen. Der Worker verwendet unter Windows eine interne FATE-Rechenpartition und begrenzt das vorab reservierte LMDB-Mapping auf 8 MiB je Datenbank. Bei größeren Tabellen lässt sich der Wert über `PROJECT_V_FATE_LMDB_MAP_BYTES` erhöhen. Der Lauf in der vorhandenen Umgebung mit Pandas 3.0.6 benötigte Anpassungen im Worker. FATE meldete beim Packen der Gradienten eine PyTorch-Warnung zu einem schreibgeschützten NumPy-Array. Die frische Umgebung aus `requirements-fate.txt` steht für einen eigenen Abnahmelauf noch aus.
+Am 02.12.2026 liefen Training und Testinferenz auf Wisconsin mit FATE 2.2.0 unter Windows und Python 3.11.9 durch. Der Lauf verwendete Seed 42, einen Baum und Maximaltiefe 2. Das in einem neuen Python-Prozess geladene Modell reproduzierte alle 114 Testvorhersagen. Der Lauf in der vorhandenen Umgebung mit Pandas 3.0.6 benötigte Anpassungen im Worker. FATE meldete beim Packen der Gradienten eine PyTorch-Warnung zu einem schreibgeschützten NumPy-Array. Die frische Umgebung aus `requirements-fate.txt` steht für einen eigenen Abnahmelauf noch aus.
+
+Unter Windows verwendet der Worker eine interne FATE-Rechenpartition und öffnet LMDB-Datenbanken ausschließlich im Arbeitsverzeichnis des jeweiligen FATE-Aufrufs unter `fate-data`. Dieses Verzeichnis ist bei Projektläufen temporär. Der Worker begrenzt das LMDB-Mapping standardmäßig auf 8 MiB je Datenbank. Bei `MapFullError` kann `PROJECT_V_FATE_LMDB_MAP_BYTES` auf einen Wert zwischen 1 und 256 MiB in Bytes gesetzt werden. Die Laufzeitprüfung legt eine kleine LMDB-Datenbank an und kontrolliert ihre Dateigröße.
+
+Ältere FATE-Standalone-Läufe können unter `.venv\Lib\data` noch Arbeitsdaten enthalten. Sobald diese Läufe beendet sind und ihre Arbeitsdaten entbehrlich sind, lässt sich vom Projektverzeichnis aus genau dieser Ordner entfernen.
+
+```powershell
+Remove-Item -LiteralPath .\.venv\Lib\data -Recurse -Force
+```
 
 Für den Vergleich mit erneuter Hyperparameteroptimierung stehen zwei weitere Arme bereit. Der Plan ergänzt automatisch eine zentrale XGBoost-Suche. `secureboost_transfer` übernimmt deren Gewinner. `secureboost_hpo` bewertet dieselbe Kandidatenliste selbst auf den gleichen inneren Folds. Der Benchmarkbericht vergleicht beide Arme mit der zentralen Referenz und weist die Differenz zwischen erneuter Suche und Transfer aus.
 

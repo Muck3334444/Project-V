@@ -39,10 +39,11 @@ def runtime_interpreter():
 @lru_cache(maxsize=4)
 def probe(interpreter, lmdb_limit):
     try:
-        result = subprocess.run([interpreter, "-P", str(WORKER), "--project-v-probe"],
-                                capture_output=True, encoding="utf-8", errors="replace", timeout=60, check=True,
-                                env={**os.environ, "PYTHONIOENCODING": "utf-8",
-                                     **({"PROJECT_V_FATE_LMDB_MAP_BYTES": lmdb_limit} if lmdb_limit else {})})
+        with TemporaryDirectory(prefix="project-v-fate-") as directory:
+            result = subprocess.run([interpreter, "-P", str(WORKER), "--project-v-probe"], cwd=directory,
+                                    capture_output=True, encoding="utf-8", errors="replace", timeout=60, check=True,
+                                    env={**os.environ, "PYTHONIOENCODING": "utf-8",
+                                         **({"PROJECT_V_FATE_LMDB_MAP_BYTES": lmdb_limit} if lmdb_limit else {})})
         backend = result.stdout.strip().splitlines()[-1]
     except subprocess.CalledProcessError as exc:
         lines = (exc.stderr or exc.stdout or "").strip().splitlines()

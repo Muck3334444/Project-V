@@ -9,10 +9,19 @@ from importlib.metadata import version
 from pathlib import Path
 
 
+MIB = 1024**2
+WINDOWS_LMDB_MAX_BYTES = 256 * MIB
+
+
 def windows_map_size():
-    value = int(os.environ.get("PROJECT_V_FATE_LMDB_MAP_BYTES", str(8 * 1024**2)))
-    if value < 1024**2:
-        raise ValueError("PROJECT_V_FATE_LMDB_MAP_BYTES must be at least 1048576")
+    setting = os.environ.get("PROJECT_V_FATE_LMDB_MAP_BYTES", str(8 * MIB))
+    error = f"PROJECT_V_FATE_LMDB_MAP_BYTES must be an integer from {MIB} to {WINDOWS_LMDB_MAX_BYTES}"
+    try:
+        value = int(setting)
+    except ValueError as exc:
+        raise ValueError(error) from exc
+    if not MIB <= value <= WINDOWS_LMDB_MAX_BYTES:
+        raise ValueError(error)
     return value
 
 
@@ -20,15 +29,17 @@ class WindowsStandaloneLmdb:
     def __init__(self, module):
         self.module = module
         self.limit = windows_map_size()
+        self.data_dir = (Path.cwd() / "fate-data").resolve()
 
     def __getattr__(self, name):
         return getattr(self.module, name)
 
-    def open(self, *args, **kwargs):
+    def open(self, path, **kwargs):
+        if not Path(path).resolve().is_relative_to(self.data_dir):
+            raise ValueError(f"FATE LMDB path must be inside {self.data_dir}: {path}")
         # FATE 2.2.0 hard-codes 10 GiB. LMDB expands writable files to map_size on Windows.
-        if kwargs.get("map_size") == 10 * 1024**3:
-            kwargs["map_size"] = self.limit
-        return self.module.open(*args, **kwargs)
+        kwargs["map_size"] = min(kwargs.get("map_size", self.limit), self.limit)
+        return self.module.open(path, **kwargs)
 
 
 class WindowsStandaloneOS:
@@ -76,6 +87,17 @@ if os.name == "nt":
     _standalone.lmdb = WindowsStandaloneLmdb(_standalone.lmdb)
     _standalone.os = WindowsStandaloneOS()
     _standalone.BasicProcessPool._process_wrapper = staticmethod(run_windows_partition)
+
+
+def probe_windows_storage():
+    database = Path.cwd() / "fate-data" / "probe"
+    with _standalone._open_env(database, write=True) as environment:
+        with environment.begin(write=True) as transaction:
+            transaction.put(b"probe", b"ok")
+    limit = windows_map_size()
+    if (database / "data.mdb").stat().st_size > limit:
+        raise RuntimeError(f"FATE LMDB exceeded its configured limit of {limit} bytes")
+    return f" LMDB/{limit} Partitions/1"
 
 
 def configure_pandas_federation():
@@ -158,7 +180,7 @@ def main():
         from fate.ml.ensemble.algo.secureboost.hetero.host import HeteroSecureBoostHost
 
         if all(callable(item) for item in (PandasReader, HeteroSecureBoostGuest, HeteroSecureBoostHost)):
-            storage = f" LMDB/{windows_map_size()} Partitions/1" if os.name == "nt" else ""
+            storage = probe_windows_storage() if os.name == "nt" else ""
             print(f"pyfate/{version('pyfate')} Python/{platform.python_version()} "
                   f"pandas/{version('pandas')} numpy/{version('numpy')}{storage}")
         return
