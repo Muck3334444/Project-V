@@ -14,6 +14,7 @@ from project_v.config import load_profile, parse_profile
 from project_v.datasets import load_dataset
 from project_v.planning import read_manifest, write_manifest
 from project_v.replay import load_fusion_model
+from project_v.fusion import RULES, predict_fusion
 from project_v.runner import execute
 from project_v.trainers import sklearn as adapter
 from project_v.views import labels_for
@@ -77,7 +78,7 @@ class EstimatorSearch(unittest.TestCase):
                 self.assertEqual(execute(key, run, identity, DATA, output, resume=True), attempt)
                 if run.trainer.arm == "party_local":
                     self.assertEqual(set(read_json(attempt / "fusion.json")["rules"]),
-                                     {"best_party", "equal_weights", "learned_weights"})
+                                     set(RULES))
 
 
 class PartySearch(unittest.TestCase):
@@ -173,10 +174,12 @@ class PartySearch(unittest.TestCase):
             model = load_fusion_model(attempt, rule)
             active = {m["party"]: blocks[m["party"]] for m in members}
             replay = model.predict(active).loc[ids]
-            expected = sum(saved[m["party"]].loc[ids, columns] * m["weight"] for m in members)
+            expected = predict_fusion(state, {m["party"]: saved[m["party"]].loc[ids, columns].set_axis(classes, axis=1) for m in members}).add_prefix("score_")
             np.testing.assert_allclose(replay[columns], expected, atol=1e-12, rtol=0)
             self.assertEqual(replay.predicted_label.tolist(),
                              [col.removeprefix("score_") for col in expected.idxmax(axis=1)])
+        selected = load_fusion_model(attempt)
+        self.assertEqual(selected.state["rule"], read_json(attempt / "fusion.json")["selected_rule"])
         equal = load_fusion_model(attempt, "equal_weights")
         with self.assertRaisesRegex(ValueError, "IDs differ"):
             equal.predict({0: blocks[0], 1: blocks[1].iloc[:-1]})

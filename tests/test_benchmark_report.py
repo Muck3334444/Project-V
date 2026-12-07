@@ -8,6 +8,7 @@ from project_v.benchmark_report import benchmark_report
 from project_v.config import parse_profile
 from project_v.planning import read_manifest, write_manifest
 from project_v.runner import execute
+from project_v.fusion import RULES
 
 
 DATA = Path(__file__).resolve().parents[1] / "examples" / "development"
@@ -41,7 +42,7 @@ class BenchmarkReport(unittest.TestCase):
             missing = next(row for row in report["runs"].values() if row["arm"] == "label_holder_local")
             self.assertEqual(missing["status"], "missing")
             paired = [row for row in report["pairs"] if row["status"] == "paired"]
-            self.assertEqual({row["rule"] for row in paired}, {"best_party", "equal_weights", "learned_weights"})
+            self.assertEqual({row["rule"] for row in paired}, set(RULES))
             fusion = report["runs"][fusion["run_id"]]
             for result in fusion["results"]:
                 self.assertEqual(result["test_cases_sha256"], central["results"][0]["test_cases_sha256"])
