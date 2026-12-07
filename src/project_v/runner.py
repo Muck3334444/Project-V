@@ -16,7 +16,7 @@ from .artifacts import cached_local_model, digest, publish_local_model, write_js
 from .completion import central_reference, find_attempt, publish_completion
 from .datasets import load_dataset
 from .evaluation import evaluate, validate_probabilities
-from .fusion import fit_fusion
+from .fusion import fit_ensemble_candidates
 from .hardware import host_memory
 from .planning import environment, run_id as planned_id
 from .transfer import load_central_selection
@@ -210,10 +210,15 @@ def execute(run_id, run, identity, data_root, output, *, resume=False, ensure_de
         with phase(directory, run_id, "fusion"):
             model_ids = {party: fit_id for party, (_, fit_id, _) in party_models.items()}
             labels = labels_for(dataset, parts["selection"])
-            states = fit_fusion(party_scores, model_ids, labels, run.dataset.classes)
+            states, skipped = fit_ensemble_candidates(party_scores, model_ids, labels, run.dataset.classes)
+            winner = min(states, key=lambda state: (-state["selection_ensemble_macro_f1"],
+                                                    len(state["members"]), state["rule"]))
             write_json(directory / "fusion.json", {
                 "version": 1, "run_id": run_id, "selection_ids_sha256": digest(parts["selection"]),
                 "rules": {state["rule"]: state for state in states},
+                "skipped_rules": skipped,
+                "selected_rule": winner["rule"],
+                "selection_criterion": "highest_selection_macro_f1_then_fewest_members_then_rule_name",
             })
     else:
         with phase(directory, run_id, "inference"):

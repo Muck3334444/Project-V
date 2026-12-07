@@ -43,7 +43,7 @@ python -m project_v train --dataset telco-customer-churn --arm vertical_hpo --st
 
 Die zentralen Familien neben der logistischen Regression nehmen feste Parameter aus `[trainer.parameters]` im gespeicherten Profil an. Für XGBoost wird die optionale Abhängigkeit `project-v[xgboost]` benötigt. Die vom Katalog ausgegebenen Arme geben den implementierten Trainingsumfang der jeweiligen Familie an.
 
-Für XGBoost, lineare SVM, Random Forest, neuronale Netze, Gaussian Naive Bayes und kNN startet `party_local` lokale Fits mit festen Modellparametern und speichert die drei Regeln in `fusion.json`. `label_holder_local` liefert die Referenz des Labelhalters.
+Für XGBoost, lineare SVM, Random Forest, neuronale Netze, Gaussian Naive Bayes und kNN startet `party_local` lokale Fits mit festen Modellparametern und speichert die verfügbaren Ensemble-Regeln in `fusion.json`. `label_holder_local` liefert die Referenz des Labelhalters.
 
 ```powershell
 python -m project_v train --dataset breast-cancer-wisconsin --family xgboost --arm central --arm label_holder_local --arm party_local
@@ -65,7 +65,7 @@ parameters = { n_estimators = 100 }
 candidates = [{ max_depth = 3 }, { max_depth = 6 }, { max_depth = 9 }]
 ```
 
-`candidates.json` dokumentiert die Fold-Ergebnisse. `winner.json` enthält die Parameter des anschließenden Fits. Bei `party_local` zählt der mittlere Macro-F1 der Parteien pro Fold. Nach diesem Fit werden die drei Fusionsregeln auf separaten Selektionsdaten bestimmt.
+`candidates.json` dokumentiert die Fold-Ergebnisse. `winner.json` enthält die Parameter des anschließenden Fits. Bei `party_local` zählt der mittlere Macro-F1 der Parteien pro Fold. Nach diesem Fit werden die Ensemble-Regeln auf separaten Selektionsdaten bestimmt.
 
 ## Gemeinsames vertikales Training in Klartext
 
@@ -157,7 +157,7 @@ Der Katalog variiert in diesem Beispiel die Baumtiefe. Eigene Kandidaten lassen 
 
 ## Benchmarkbericht erstellen
 
-`benchmark-report` verifiziert die Läufe eines Manifests und vergleicht die Testqualität mit der passenden zentralen Referenz. Für die drei Fusionsregeln lädt der Bericht die gespeicherten Modelle und wertet sie mit `--data-root` auf dem Testsplit aus. Der Datenpfad bezeichnet den direkten Ordner der CSV-Datei. Für Arme mit gespeicherten Testvorhersagen reicht das Laufverzeichnis. Ohne Datenpfad bleibt die Testqualität der Fusionsregeln als ausstehend gekennzeichnet.
+`benchmark-report` verifiziert die Läufe eines Manifests und vergleicht die Testqualität mit der passenden zentralen Referenz. Für die verfügbaren Fusionsregeln lädt der Bericht die gespeicherten Modelle und wertet sie mit `--data-root` auf dem Testsplit aus. Der Datenpfad bezeichnet den direkten Ordner der CSV-Datei. Für Arme mit gespeicherten Testvorhersagen reicht das Laufverzeichnis. Ohne Datenpfad bleibt die Testqualität der Fusionsregeln als ausstehend gekennzeichnet.
 
 ```powershell
 python -m project_v benchmark-report --manifest outputs/study.json --inputs outputs/study --out outputs/study/summary --data-root Data/BreastCancerWisconsin
@@ -174,3 +174,41 @@ Die Ausgabe enthält `Benchmarkbericht.md`, `benchmark_report.json` und `collect
 | `outputs/` | Lokal erzeugte Manifeste, Splits, Modelle und Ergebnisse |
 
 Für Änderungen am Ablauf ist [runner.py](src/project_v/runner.py) der Einstieg. Dort lässt sich ein Lauf vom Laden der Daten bis zum Speichern der Ergebnisse verfolgen. Der [Modelladapter](src/project_v/trainers/sklearn.py) enthält die scikit-learn-Pipeline für das Training und die Vorhersage.
+
+
+### Ensemble-Selektion nach vertikalem Splitting
+
+Bei einem gemeinsamen `party_local`-Lauf werden dieselben lokalen Modelle und
+Selektionsscores für sämtliche Regeln wiederverwendet. Die drei ursprünglichen
+Baselines bleiben unverändert. Neue Regeln verwenden (sofern nicht anders
+angegeben) gleichgewichtete Klassenwahrscheinlichkeiten der ausgewählten Parteien.
+
+| Regel in `fusion.json` | Auswahl beziehungsweise Fusion |
+|---|---|
+| `best_party` | Höchstes Einzelmodell-Macro-F1 |
+| `equal_weights` | Alle Parteien gleichgewichtet |
+| `learned_weights` | Nichtnegative Gewichte, Log-Loss-Minimum |
+| `top_k` | Beste Präfixlänge der nach Einzel-F1 sortierten Parteien |
+| `threshold` | Einzel-F1 mindestens 90 % des besten Einzel-F1 |
+| `forward_selection` | Greedy hinzufügen bei strikter Ensemble-F1-Verbesserung |
+| `backward_elimination` | Greedy entfernen, solange Ensemble-F1 nicht sinkt |
+| `exhaustive_selection` | Alle nichtleeren Teilmengen bis einschließlich 10 Parteien |
+| `diversity_selection` | Greedy: Ensemble-F1 plus 0,05 × mittleres paarweises Fehler-Disagreement |
+| `stacking` | Logistische Regression auf den Klassenwahrscheinlichkeiten aller Parteien |
+| `dynamic_selection` | Pro Fall beste obere Hälfte nach geglätteter klassenbedingter Präzision × Konfidenz, Zuverlässigkeitsgewichtung |
+| `cost_aware` | Greedy: Ensemble-F1 minus 0,05 × Anteil benötigter Parteien |
+
+Die beiden lernbasierten Fusionsvarianten (Stacking und dynamische Auswahl)
+benötigen alle lokalen Scores; die dynamische Auswahl spart daher keine lokalen
+Fits oder Score-Berechnungen. Die Kostenregel verwendet die Parteienzahl als
+Proxy, keine gemessenen Kommunikations- oder Laufzeitkosten. Grenzen und
+übersprungene Regeln werden in `skipped_rules` dokumentiert. Die Selektionsscores
+der Regeln sind Anpassungswerte, insbesondere bei Stacking und Gewichtslernen,
+keine unabhängigen Qualitätsnachweise. Testdaten bleiben ausschließlich der
+Endauswertung vorbehalten.
+
+`selected_rule` bezeichnet die Regel mit dem höchsten Selektions-Macro-F1,
+bei Gleichstand mit weniger Mitgliedern, danach nach Regelnamen. Der Predictor
+lässt sich mit `load_fusion_model(attempt)` laden; alternativ kann eine konkrete
+Regel übergeben werden. Der Benchmarkbericht wertet alle tatsächlich
+persistierten Regeln aus (auch ältere Bündel mit nur drei Regeln).

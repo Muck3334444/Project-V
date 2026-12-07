@@ -51,3 +51,42 @@ class FusionRules(unittest.TestCase):
                         table.rename(columns={"benign": "other"}), table * 2):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 fit_fusion({0: invalid, 1: self.tables[1]}, self.models, self.labels, self.classes)
+
+    def test_extended_rules_replay_multiclass(self):
+        from project_v.fusion import RULES, fit_ensemble_candidates
+
+        classes = ["a", "b", "c"]
+        labels = pd.Series(classes * 4)
+        good = pd.DataFrame(np.eye(3)[np.arange(12) % 3], columns=classes)
+        bad = good.iloc[:, [1, 2, 0]].set_axis(classes, axis=1)
+        tables = {0: good, 1: bad, 2: good.iloc[::-1, ::-1]}
+        states, skipped = fit_ensemble_candidates(tables, {p: str(p) for p in tables}, labels, classes)
+        self.assertEqual(set(RULES), {s["rule"] for s in states})
+        self.assertFalse(skipped)
+        for state in states:
+            with self.subTest(rule=state["rule"]):
+                pred = predict_fusion(state, tables)
+                np.testing.assert_allclose(pred.sum(axis=1), 1)
+                self.assertTrue((pred >= 0).all().all())
+                self.assertGreaterEqual(state["selection_ensemble_macro_f1"], 0)
+        exhaustive = next(s for s in states if s["rule"] == "exhaustive_selection")
+        self.assertEqual(exhaustive["evaluated_subsets"], 7)
+        self.assertEqual([m["party"] for m in exhaustive["members"]], [0])
+
+    def test_extended_binary_and_exhaustive_budget(self):
+        from project_v.fusion import EXHAUSTIVE_MAX_PARTIES, fit_ensemble_candidates
+
+        # Identical parties: subset methods should be deterministic and prefer
+        # fewer parties when their stated objective allows it.
+        table = pd.DataFrame([[0.8, 0.2], [0.2, 0.8]] * 2, index=self.ids, columns=self.classes)
+        tables = dict.fromkeys(range(EXHAUSTIVE_MAX_PARTIES + 1), table)
+        states, skipped = fit_ensemble_candidates(tables, {p: str(p) for p in tables},
+                                                  self.labels, self.classes)
+        self.assertIn("exhaustive_selection", skipped)
+        rules = {s["rule"]: s for s in states}
+        for rule in ("top_k", "forward_selection", "backward_elimination", "cost_aware"):
+            self.assertEqual([m["party"] for m in rules[rule]["members"]], [0])
+        for rule in ("stacking", "dynamic_selection"):
+            scores = predict_fusion(rules[rule], tables)
+            np.testing.assert_allclose(scores.sum(axis=1), 1)
+            self.assertEqual(scores.idxmax(axis=1).tolist(), self.labels.tolist())

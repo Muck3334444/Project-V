@@ -40,7 +40,7 @@ class FusionModel:
         return result
 
 
-def load_fusion_model(attempt, rule):
+def load_fusion_model(attempt, rule="selected"):
     """Load the active members of one rule from a trusted completed run directory."""
     attempt = Path(attempt)
     complete = read_json(attempt / "complete.json")
@@ -54,6 +54,8 @@ def load_fusion_model(attempt, rule):
     bundle = read_json(verified("fusion.json"))
     if bundle["version"] != 1 or bundle["run_id"] != complete["run_id"]:
         raise ValueError("Unsupported or mismatched fusion bundle")
+    if rule == "selected":
+        rule = bundle.get("selected_rule")
     if rule not in bundle["rules"]:
         raise ValueError(f"Unknown fusion rule: {rule}")
     state = bundle["rules"][rule]

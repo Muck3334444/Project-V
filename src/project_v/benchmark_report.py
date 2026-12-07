@@ -11,20 +11,18 @@ from .artifacts import digest, read_json, write_json
 from .collect import collect, phase_events
 from .datasets import load_dataset
 from .evaluation import evaluate
+from .fusion import RULES
 from .replay import load_fusion_model
 from .registry import PLAINTEXT_PAIRED_ARMS, SECUREBOOST_PAIRED_ARMS, TRANSFER_ARMS
 from .report import prediction_metrics
 from .views import training_rows
 
 
-RULES = ("best_party", "equal_weights", "learned_weights")
-
-
 def replay_rules(directory, spec, split, dataset):
     test, labels = training_rows(dataset, split["parts"]["test"])
     cases = digest(list(labels.sort_index().items()))
     rows = []
-    for rule in RULES:
+    for rule in read_json(directory / "fusion.json")["rules"]:
         fusion = load_fusion_model(directory, rule)
         blocks = {party: test.loc[:, model.feature_names_in_] for party, (_, model) in fusion.pipelines.items()}
         started = perf_counter()
@@ -79,6 +77,10 @@ def summarize_run(spec, summary, datasets, data_root):
     if (directory / "pairing.json").is_file():
         row["pairing"] = read_json(directory / "pairing.json")
     if (directory / "fusion.json").is_file():
+        bundle = read_json(directory / "fusion.json")
+        row["fusion_rules"] = list(bundle["rules"])
+        row["selected_fusion_rule"] = bundle.get("selected_rule")
+        row["skipped_fusion_rules"] = bundle.get("skipped_rules", {})
         if data_root is None:
             row["quality_status"] = "requires_data_root"
         else:
@@ -107,7 +109,7 @@ def compare(rows, specs):
             baseline_arm = transfer_for[row["arm"]]
             references.append((baseline_arm, transfer.get((baseline_arm, condition, digest(row["partition"])))))
         results = {item["rule"]: item for item in row["results"]}
-        rules = RULES if row["arm"] == "party_local" and "party" not in row["trainer"] else (None,)
+        rules = row.get("fusion_rules", RULES) if row["arm"] == "party_local" and "party" not in row["trainer"] else (None,)
         for arm, reference in references:
             for rule in rules:
                 result = results.get(rule)
@@ -177,6 +179,8 @@ def render(path, report):
             arm = row["arm"]
             if result and result["rule"]:
                 arm += f" / {result['rule']}"
+                if result["rule"] == row.get("selected_fusion_rule"):
+                    arm += " (selektierter Predictor)"
             quality = (f"{result['metrics']['macro_f1']:.5f} | {result['metrics']['accuracy']:.5f}"
                        if result else f"{row.get('quality_status', row['status'])} | –")
             partition = row["partition"]
@@ -184,6 +188,9 @@ def render(path, report):
                                     ("strategy", "parties", "unit", "information_distribution") if key in partition)
             lines.append(f"| {labels[key]} | {row['dataset']} | {row['family']} | {row['seed']} | "
                          f"{arm} | {condition} | {quality} |")
+    for key, row in rows.items():
+        for rule, reason in row.get("skipped_fusion_rules", {}).items():
+            lines.append(f"\nLauf {labels[key]}: `{rule}` übersprungen – {reason}.")
     lines.extend(["", "## Gepaarte Differenzen", "",
                   "| Lauf | Regel | Referenzlauf | Status | Δ Macro-F1 | Δ Accuracy |",
                   "|---:|---|---:|---|---:|---:|"])
