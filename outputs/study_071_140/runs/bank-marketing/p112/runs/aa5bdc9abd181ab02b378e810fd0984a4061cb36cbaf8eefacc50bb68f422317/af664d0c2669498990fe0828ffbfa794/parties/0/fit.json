@@ -1,0 +1,103 @@
+{
+  "fit_id": "be3c4df37f681fe52dd49e238d57c94ccc139373152620764691f9b51dd8d9a2",
+  "label_access": "holder",
+  "reused": false,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "no",
+        "yes"
+      ],
+      "csv": {
+        "delimiter": ";",
+        "ignored_columns": [
+          "duration"
+        ]
+      },
+      "features": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "contact",
+        "day",
+        "month",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome"
+      ],
+      "filename": "bank-full.csv",
+      "id": "bank-marketing",
+      "id_column": null,
+      "preprocessing": {
+        "categorical": [
+          "job",
+          "marital",
+          "education",
+          "default",
+          "housing",
+          "loan",
+          "contact",
+          "month",
+          "poutcome"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+      "target": "y",
+      "version": "sha256-ada45d7c04ac"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "age",
+      "marital",
+      "balance"
+    ],
+    "fit_ids_sha256": "a6fd6c4ceb9c441f3c57081e77628e704e155749a2d3d7431f6ec8a9525cd465",
+    "label_holder": 0,
+    "model_seed": 3724423411,
+    "prepared_features": [
+      "age",
+      "marital=divorced",
+      "marital=married",
+      "marital=single",
+      "balance"
+    ],
+    "trainer": {
+      "arm": "label_holder_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 0
+    },
+    "version": 1
+  }
+}

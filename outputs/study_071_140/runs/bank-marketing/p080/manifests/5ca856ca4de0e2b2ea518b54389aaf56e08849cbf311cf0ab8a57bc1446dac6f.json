@@ -1,0 +1,768 @@
+{
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "runs": {
+    "1ae13fb4f82fca1f20f425cebbc0000bedd607bac1dd0911639e618874d8942e": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        }
+      }
+    },
+    "38e726380fcb8d96fb4fa33ac575baceb6db2690f5d6eeeb5e79c6618bb03c41": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "5b6012307c75051a9c98683c5c2e4bdac4c5ef375c802d6ebd4c4c918b5bd8f6": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        }
+      }
+    },
+    "ba07657cf2c12a8b4652b3e675fa01748cee0132cdaf2c5e45b45e3a7549ec1d": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        }
+      }
+    },
+    "dad5cb664ff31bcac5c9091a20321a83a08e61d46540c490ea60e49fea7aa992": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        }
+      }
+    },
+    "e1d26f9b423fb2688e38a5c5c2c0fc643d9f3d09aaa10fc3609956119da5cbbd": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "e4b51dd61dbae11feec60c63ff98fd3c48483ccd404aea1aa0ecb230e6d57223": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "f4932f401d1378239ab39c01368d736d191b7706cd358955df78c160dae1dddc": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "CONCENTRATED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_CONCENTRATION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        }
+      }
+    },
+    "ff193ba223f30ef0d8f7d700c8d541e0251428dc6a16d03195c293908fff42f7": {
+      "dataset": {
+        "classes": [
+          "no",
+          "yes"
+        ],
+        "csv": {
+          "delimiter": ";",
+          "ignored_columns": [
+            "duration"
+          ]
+        },
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "filename": "bank-full.csv",
+        "id": "bank-marketing",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [
+            "job",
+            "marital",
+            "education",
+            "default",
+            "housing",
+            "loan",
+            "contact",
+            "month",
+            "poutcome"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+        "target": "y",
+        "version": "sha256-ada45d7c04ac"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 12,
+          "n_estimators": 100
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}

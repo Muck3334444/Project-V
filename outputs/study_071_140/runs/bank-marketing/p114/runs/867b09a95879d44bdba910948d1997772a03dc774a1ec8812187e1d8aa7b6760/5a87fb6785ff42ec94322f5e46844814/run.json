@@ -1,0 +1,133 @@
+{
+  "attempt_id": "5a87fb6785ff42ec94322f5e46844814",
+  "communication": "not_measured_local_simulation",
+  "cpu": "arm",
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "git_commit": "1c4d62ed7dcd5265b21d919eea8103ad68a527ef",
+  "host": "MacBook-Air-von-Alexander.local",
+  "host_memory_at_start": {
+    "available_bytes": null,
+    "reason": "Unsupported platform: darwin",
+    "source": null,
+    "total_bytes": null
+  },
+  "logical_cpus": 10,
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "protocol": null,
+  "run_id": "867b09a95879d44bdba910948d1997772a03dc774a1ec8812187e1d8aa7b6760",
+  "seeds": {
+    "hpo": 52042509,
+    "inner_folds": 2710326391,
+    "model": 609650590,
+    "partition": 1019018851,
+    "row_split": 1690277971,
+    "selection_split": 3834187964
+  },
+  "spec": {
+    "dataset": {
+      "classes": [
+        "no",
+        "yes"
+      ],
+      "csv": {
+        "delimiter": ";",
+        "ignored_columns": [
+          "duration"
+        ]
+      },
+      "features": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "contact",
+        "day",
+        "month",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome"
+      ],
+      "filename": "bank-full.csv",
+      "id": "bank-marketing",
+      "id_column": null,
+      "preprocessing": {
+        "categorical": [
+          "job",
+          "marital",
+          "education",
+          "default",
+          "housing",
+          "loan",
+          "contact",
+          "month",
+          "poutcome"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+      "target": "y",
+      "version": "sha256-ada45d7c04ac"
+    },
+    "partition": {
+      "hybrid_weights": null,
+      "information_distribution": "UNCONTROLLED",
+      "label_holder": 0,
+      "parties": 5,
+      "semantic_groups": null,
+      "strategy": "CORRELATION_GROUPING",
+      "target_weights": [],
+      "unit": "raw_feature_group"
+    },
+    "repeat": 42,
+    "split": {
+      "inner_folds": 3,
+      "selection_fraction": 0.2,
+      "strategy": "stratified",
+      "test_fraction": 0.2
+    },
+    "trainer": {
+      "arm": "party_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      }
+    }
+  },
+  "threadpools": [
+    {
+      "filepath": "/Users/alexanderpatola/Development/Project-V/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "user_api": "openmp",
+      "version": null
+    }
+  ]
+}

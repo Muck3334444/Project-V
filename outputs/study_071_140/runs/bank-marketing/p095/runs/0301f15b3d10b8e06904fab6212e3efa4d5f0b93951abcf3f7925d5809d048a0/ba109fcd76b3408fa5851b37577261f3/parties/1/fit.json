@@ -1,0 +1,133 @@
+{
+  "fit_id": "055c5f881dd0d0e723dadfe7a3942b3858f2711b8b8ea5842007abd85a325513",
+  "label_access": "released_fit_labels",
+  "reused": false,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "no",
+        "yes"
+      ],
+      "csv": {
+        "delimiter": ";",
+        "ignored_columns": [
+          "duration"
+        ]
+      },
+      "features": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "contact",
+        "day",
+        "month",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome"
+      ],
+      "filename": "bank-full.csv",
+      "id": "bank-marketing",
+      "id_column": null,
+      "preprocessing": {
+        "categorical": [
+          "job",
+          "marital",
+          "education",
+          "default",
+          "housing",
+          "loan",
+          "contact",
+          "month",
+          "poutcome"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+      "target": "y",
+      "version": "sha256-ada45d7c04ac"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "contact",
+      "day",
+      "month",
+      "campaign",
+      "previous",
+      "poutcome"
+    ],
+    "fit_ids_sha256": "ececdea89c4e89aca7d7b25259d464238332ecff241a7818827c42dc482fb664",
+    "label_holder": 0,
+    "model_seed": 609650590,
+    "prepared_features": [
+      "age",
+      "job=blue-collar",
+      "job=housemaid",
+      "job=management",
+      "job=self-employed",
+      "job=unemployed",
+      "job=unknown",
+      "marital=divorced",
+      "marital=single",
+      "education=secondary",
+      "default=yes",
+      "housing=yes",
+      "loan=no",
+      "contact=cellular",
+      "contact=unknown",
+      "day",
+      "month=apr",
+      "month=dec",
+      "month=jul",
+      "month=mar",
+      "month=oct",
+      "month=sep",
+      "campaign",
+      "previous",
+      "poutcome=unknown"
+    ],
+    "trainer": {
+      "arm": "party_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 1
+    },
+    "version": 1
+  }
+}

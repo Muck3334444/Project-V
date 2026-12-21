@@ -1,0 +1,107 @@
+{
+  "fit_id": "7addc424c6be29388ac49caed8103591414ed1ef1ad2cfd552993959806e6d21",
+  "label_access": "released_fit_labels",
+  "reused": false,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "no",
+        "yes"
+      ],
+      "csv": {
+        "delimiter": ";",
+        "ignored_columns": [
+          "duration"
+        ]
+      },
+      "features": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "contact",
+        "day",
+        "month",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome"
+      ],
+      "filename": "bank-full.csv",
+      "id": "bank-marketing",
+      "id_column": null,
+      "preprocessing": {
+        "categorical": [
+          "job",
+          "marital",
+          "education",
+          "default",
+          "housing",
+          "loan",
+          "contact",
+          "month",
+          "poutcome"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "ada45d7c04ac65e4bf1a0a27996e73510848c28095dd40df9f5d4c153af67931",
+      "target": "y",
+      "version": "sha256-ada45d7c04ac"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "education",
+      "balance",
+      "poutcome"
+    ],
+    "fit_ids_sha256": "dd379d2c2fa06d4bee170b2c6feaa931cf09a3fe3e20c4263b20688865abe5fe",
+    "label_holder": 0,
+    "model_seed": 2621768477,
+    "prepared_features": [
+      "education=primary",
+      "education=secondary",
+      "education=tertiary",
+      "education=unknown",
+      "balance",
+      "poutcome=failure",
+      "poutcome=other",
+      "poutcome=success",
+      "poutcome=unknown"
+    ],
+    "trainer": {
+      "arm": "party_local",
+      "family": "random_forest",
+      "parameters": {
+        "max_depth": 12,
+        "n_estimators": 100
+      },
+      "party": 4
+    },
+    "version": 1
+  }
+}
