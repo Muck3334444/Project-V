@@ -1,0 +1,166 @@
+{
+  "attempt_id": "d1e4dcde6707485cac4fff0c46d39558",
+  "communication": "not_measured_local_simulation",
+  "cpu": "arm",
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "git_commit": "1c4d62ed7dcd5265b21d919eea8103ad68a527ef",
+  "host": "MacBook-Air-von-Alexander.local",
+  "host_memory_at_start": {
+    "available_bytes": null,
+    "reason": "Unsupported platform: darwin",
+    "source": null,
+    "total_bytes": null
+  },
+  "logical_cpus": 10,
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "protocol": null,
+  "run_id": "b052f4fe514aad57c374e755d52f4a821af7fcb4250da799f382a2d9cc7de1d8",
+  "seeds": {
+    "hpo": 1279035044,
+    "inner_folds": 2311576394,
+    "model": 2621768477,
+    "partition": 2311832298,
+    "row_split": 3695755042,
+    "selection_split": 862355821
+  },
+  "spec": {
+    "dataset": {
+      "classes": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "csv": {
+        "delimiter": ",",
+        "ignored_columns": []
+      },
+      "features": [
+        "Elevation",
+        "Aspect",
+        "Slope",
+        "Horizontal_Distance_To_Hydrology",
+        "Vertical_Distance_To_Hydrology",
+        "Horizontal_Distance_To_Roadways",
+        "Hillshade_9am",
+        "Hillshade_Noon",
+        "Hillshade_3pm",
+        "Horizontal_Distance_To_Fire_Points",
+        "Wilderness_Area1",
+        "Wilderness_Area2",
+        "Wilderness_Area3",
+        "Wilderness_Area4",
+        "Soil_Type1",
+        "Soil_Type2",
+        "Soil_Type3",
+        "Soil_Type4",
+        "Soil_Type5",
+        "Soil_Type6",
+        "Soil_Type7",
+        "Soil_Type8",
+        "Soil_Type9",
+        "Soil_Type10",
+        "Soil_Type11",
+        "Soil_Type12",
+        "Soil_Type13",
+        "Soil_Type14",
+        "Soil_Type15",
+        "Soil_Type16",
+        "Soil_Type17",
+        "Soil_Type18",
+        "Soil_Type19",
+        "Soil_Type20",
+        "Soil_Type21",
+        "Soil_Type22",
+        "Soil_Type23",
+        "Soil_Type24",
+        "Soil_Type25",
+        "Soil_Type26",
+        "Soil_Type27",
+        "Soil_Type28",
+        "Soil_Type29",
+        "Soil_Type30",
+        "Soil_Type31",
+        "Soil_Type32",
+        "Soil_Type33",
+        "Soil_Type34",
+        "Soil_Type35",
+        "Soil_Type36",
+        "Soil_Type37",
+        "Soil_Type38",
+        "Soil_Type39",
+        "Soil_Type40"
+      ],
+      "filename": "covtype.csv",
+      "id": "forest-cover-type",
+      "id_column": null,
+      "preprocessing": {
+        "categorical": [],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "mean",
+        "scaling": "standard"
+      },
+      "sha256": "a07902ee1c9d3231c6655f23e6f75a6797d0ba26a2359f533c2c0e65d05c9bd4",
+      "target": "Cover_Type",
+      "version": "sha256-a07902ee1c9d"
+    },
+    "partition": {
+      "hybrid_weights": null,
+      "information_distribution": "UNCONTROLLED",
+      "label_holder": 0,
+      "parties": 3,
+      "semantic_groups": null,
+      "strategy": "CORRELATION_GROUPING",
+      "target_weights": [],
+      "unit": "encoded_column"
+    },
+    "repeat": 456,
+    "split": {
+      "inner_folds": 3,
+      "selection_fraction": 0.2,
+      "strategy": "stratified",
+      "test_fraction": 0.2
+    },
+    "trainer": {
+      "arm": "label_holder_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 0
+    }
+  },
+  "threadpools": [
+    {
+      "filepath": "/Users/alexanderpatola/Development/Project-V/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "user_api": "openmp",
+      "version": null
+    }
+  ]
+}
