@@ -1,0 +1,131 @@
+{
+  "attempt_id": "6c0e4a79d58f420894bc82d46386ab5b",
+  "communication": "not_applicable_central",
+  "cpu": "arm",
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "git_commit": "1c4d62ed7dcd5265b21d919eea8103ad68a527ef",
+  "host": "MacBook-Air-von-Alexander.local",
+  "host_memory_at_start": {
+    "available_bytes": null,
+    "reason": "Unsupported platform: darwin",
+    "source": null,
+    "total_bytes": null
+  },
+  "logical_cpus": 10,
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "protocol": null,
+  "run_id": "19abe25fb5e929eade6fe289064b94338e57cc82c4d31c67228201e3ec5fee91",
+  "seeds": {
+    "hpo": 1279035044,
+    "inner_folds": 2311576394,
+    "model": 2621768477,
+    "partition": 2311832298,
+    "row_split": 3695755042,
+    "selection_split": 862355821
+  },
+  "spec": {
+    "dataset": {
+      "classes": [
+        "0",
+        "1"
+      ],
+      "csv": {
+        "delimiter": ",",
+        "ignored_columns": [],
+        "time_column": "Time"
+      },
+      "features": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount"
+      ],
+      "filename": "creditcard.csv",
+      "id": "credit-card-fraud",
+      "id_column": null,
+      "preprocessing": {
+        "categorical": [],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "mean",
+        "scaling": "standard"
+      },
+      "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+      "target": "Class",
+      "version": "sha256-d9ae10699d16"
+    },
+    "partition": {
+      "parties": 1,
+      "strategy": "identity"
+    },
+    "repeat": 456,
+    "split": {
+      "inner_folds": 3,
+      "selection_fraction": 0.2,
+      "strategy": "chronological",
+      "test_fraction": 0.2
+    },
+    "trainer": {
+      "arm": "central",
+      "family": "random_forest",
+      "parameters": {
+        "max_depth": 12,
+        "n_estimators": 100
+      }
+    }
+  },
+  "threadpools": [
+    {
+      "filepath": "/Users/alexanderpatola/Development/Project-V/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "user_api": "openmp",
+      "version": null
+    }
+  ]
+}

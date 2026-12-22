@@ -1,0 +1,804 @@
+{
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "runs": {
+    "0451a5ac7c5ad9173dc756d824d537b3e9806b08c70a95dcc3f454d76105dcd5": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "145e83503d6d805c720cb171ea8827f262d68a67615beeaa076125fbfbbd132f": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      }
+    },
+    "15482d7cbed88b9ce86bf092baca4ff496121505709a4889363a9ab4f855e485": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      }
+    },
+    "35b65ed9f60d93bc0d0e79c223732c28f8fcbd77e1cd41ea3847da6a2578f4c0": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "48c74f75f82b03c1119d92cdc34f3478eb3ddf62b27fb71570a23d15b5b9dea0": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "8b95b4b841bf062d91b7b55df7b725edb063325f8ab15613400c57af61f6765c": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "91ddcdad97f238c3bc4656438103a4fd3f8c69b07d35a09403e5c175daa85049": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      }
+    },
+    "cf27f98461478e87484c31e589c84077fa81a75f52f6b62b89506f058472c10c": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "BALANCED",
+        "label_holder": 0,
+        "parties": 5,
+        "semantic_groups": null,
+        "strategy": "FEATURE_IMPORTANCE_BALANCING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "fd283c016ed6b8454114b881a219b8e5588a5e2045c31af426b6e8768e067258": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [],
+          "time_column": "Time"
+        },
+        "features": [
+          "Time",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8",
+          "V9",
+          "V10",
+          "V11",
+          "V12",
+          "V13",
+          "V14",
+          "V15",
+          "V16",
+          "V17",
+          "V18",
+          "V19",
+          "V20",
+          "V21",
+          "V22",
+          "V23",
+          "V24",
+          "V25",
+          "V26",
+          "V27",
+          "V28",
+          "Amount"
+        ],
+        "filename": "creditcard.csv",
+        "id": "credit-card-fraud",
+        "id_column": null,
+        "preprocessing": {
+          "categorical": [],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "d9ae10699d163a23d8639b64709a1ea597862458af3ce03632602bb30f273f86",
+        "target": "Class",
+        "version": "sha256-d9ae10699d16"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "chronological",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}
