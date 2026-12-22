@@ -1,0 +1,169 @@
+{
+  "fit_id": "aa547ec152edc7c945cd43084398b57b7665bf1ce294becb65a7dd3095fe34ea",
+  "label_access": "released_fit_labels",
+  "reused": false,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "Normal",
+        "Analysis",
+        "Backdoor",
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Reconnaissance",
+        "Shellcode",
+        "Worms"
+      ],
+      "csv": {
+        "delimiter": ",",
+        "ignored_columns": [
+          "label"
+        ],
+        "test_filename": "UNSW_NB15_testing-set.csv",
+        "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+      },
+      "features": [
+        "dur",
+        "proto",
+        "service",
+        "state",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sttl",
+        "dttl",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sinpkt",
+        "dinpkt",
+        "sjit",
+        "djit",
+        "swin",
+        "stcpb",
+        "dtcpb",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "trans_depth",
+        "response_body_len",
+        "ct_srv_src",
+        "ct_state_ttl",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm",
+        "is_ftp_login",
+        "ct_ftp_cmd",
+        "ct_flw_http_mthd",
+        "ct_src_ltm",
+        "ct_srv_dst",
+        "is_sm_ips_ports"
+      ],
+      "filename": "UNSW_NB15_training-set.csv",
+      "id": "unsw-nb15-multiclass",
+      "id_column": "id",
+      "preprocessing": {
+        "categorical": [
+          "proto",
+          "service",
+          "state"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "mean",
+        "scaling": "standard"
+      },
+      "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+      "target": "attack_cat",
+      "version": "sha256-734fe6642edf"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "proto",
+      "service",
+      "stcpb",
+      "tcprtt",
+      "ct_state_ttl"
+    ],
+    "fit_ids_sha256": "6a9b9f2e72e69b31b7750488ac3c6bf48da96097da9c044fc4a0ed64371f9999",
+    "label_holder": 0,
+    "model_seed": 2621768477,
+    "prepared_features": [
+      "proto=a/n",
+      "proto=argus",
+      "proto=cftp",
+      "proto=chaos",
+      "proto=compaq-peer",
+      "proto=cpnx",
+      "proto=crtp",
+      "proto=dcn",
+      "proto=encap",
+      "proto=fire",
+      "proto=gre",
+      "proto=ib",
+      "proto=ifmp",
+      "proto=igmp",
+      "proto=ip",
+      "proto=ipip",
+      "proto=ippc",
+      "proto=ipv6-frag",
+      "proto=kryptolan",
+      "proto=merit-inp",
+      "proto=mtp",
+      "proto=mux",
+      "proto=netblt",
+      "proto=nsfnet-igp",
+      "proto=ptp",
+      "proto=sat-expak",
+      "proto=stp",
+      "proto=swipe",
+      "proto=tlsp",
+      "proto=uti",
+      "proto=vines",
+      "proto=vmtp",
+      "proto=xtp",
+      "service=radius",
+      "service=ssl",
+      "stcpb",
+      "tcprtt",
+      "ct_state_ttl"
+    ],
+    "trainer": {
+      "arm": "party_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 2
+    },
+    "version": 1
+  }
+}
