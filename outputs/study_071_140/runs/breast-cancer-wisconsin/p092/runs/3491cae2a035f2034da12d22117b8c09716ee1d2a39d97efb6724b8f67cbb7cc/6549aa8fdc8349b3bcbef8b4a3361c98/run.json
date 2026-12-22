@@ -1,0 +1,116 @@
+{
+  "attempt_id": "6549aa8fdc8349b3bcbef8b4a3361c98",
+  "communication": "not_measured_local_simulation",
+  "cpu": "arm",
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "git_commit": "1c4d62ed7dcd5265b21d919eea8103ad68a527ef",
+  "host": "MacBook-Air-von-Alexander.local",
+  "host_memory_at_start": {
+    "available_bytes": null,
+    "reason": "Unsupported platform: darwin",
+    "source": null,
+    "total_bytes": null
+  },
+  "logical_cpus": 10,
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "protocol": null,
+  "run_id": "3491cae2a035f2034da12d22117b8c09716ee1d2a39d97efb6724b8f67cbb7cc",
+  "seeds": {
+    "hpo": 3670621101,
+    "inner_folds": 2125804816,
+    "model": 3724423411,
+    "partition": 2229469105,
+    "row_split": 2427786854,
+    "selection_split": 1232851481
+  },
+  "spec": {
+    "dataset": {
+      "classes": [
+        "B",
+        "M"
+      ],
+      "features": [
+        "radius_mean",
+        "texture_mean",
+        "perimeter_mean",
+        "area_mean",
+        "smoothness_mean",
+        "compactness_mean",
+        "concavity_mean",
+        "concave points_mean",
+        "symmetry_mean",
+        "fractal_dimension_mean",
+        "radius_se",
+        "texture_se",
+        "perimeter_se",
+        "area_se",
+        "smoothness_se",
+        "compactness_se",
+        "concavity_se",
+        "concave points_se",
+        "symmetry_se",
+        "fractal_dimension_se",
+        "radius_worst",
+        "texture_worst",
+        "perimeter_worst",
+        "area_worst",
+        "smoothness_worst",
+        "compactness_worst",
+        "concavity_worst",
+        "concave points_worst",
+        "symmetry_worst",
+        "fractal_dimension_worst"
+      ],
+      "filename": "data.csv",
+      "id": "breast-cancer-wisconsin",
+      "id_column": "id",
+      "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+      "target": "diagnosis",
+      "version": "sha256-1425d9affa78"
+    },
+    "partition": {
+      "information_distribution": "UNCONTROLLED",
+      "label_holder": 0,
+      "parties": 2,
+      "strategy": "RANDOM",
+      "unit": "raw_feature_group"
+    },
+    "repeat": 123,
+    "split": {
+      "inner_folds": 3,
+      "selection_fraction": 0.2,
+      "strategy": "stratified",
+      "test_fraction": 0.2
+    },
+    "trainer": {
+      "arm": "party_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      }
+    }
+  },
+  "threadpools": [
+    {
+      "filepath": "/Users/alexanderpatola/Development/Project-V/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "user_api": "openmp",
+      "version": null
+    }
+  ]
+}

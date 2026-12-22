@@ -1,0 +1,651 @@
+{
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "runs": {
+    "18ea628e65610702d8e5ab265c3095d7e24380f7885c8e860ac0903ad1bdc973": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "6eb228d3d3f3ca12508da37eceaae2fecf383e95675af157f6e9d73beb0ee313": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "768975f1027157f6e20861a66e91adba93c2adb74c032a46165150fa57e2716f": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "a4b0e67dc62cf76acb0694f226502a5fd7a06602488546603e9fe7fe78cf7d7c": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "b23c989fce44b20fe2eef01409cc2c7018374ba6143b5ee1b3ed0c4396dfbd76": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "c423c4161a7f91bea5eb1b9037de2445fa6410676f8fc85ca133be020d417316": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "eee5b16ed69e5d73a5b591bd137773752f57ba0af1d087b79cf07e4510d2c12e": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "f3bbf3de21b7967f940d783e1e0fc2c46a1be2646c9bcba854c2b5e71669ef08": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "f80c7fd249e7855e204ef7cd585068636df9d226873d300006e2f56d3e897053": {
+      "dataset": {
+        "classes": [
+          "B",
+          "M"
+        ],
+        "features": [
+          "radius_mean",
+          "texture_mean",
+          "perimeter_mean",
+          "area_mean",
+          "smoothness_mean",
+          "compactness_mean",
+          "concavity_mean",
+          "concave points_mean",
+          "symmetry_mean",
+          "fractal_dimension_mean",
+          "radius_se",
+          "texture_se",
+          "perimeter_se",
+          "area_se",
+          "smoothness_se",
+          "compactness_se",
+          "concavity_se",
+          "concave points_se",
+          "symmetry_se",
+          "fractal_dimension_se",
+          "radius_worst",
+          "texture_worst",
+          "perimeter_worst",
+          "area_worst",
+          "smoothness_worst",
+          "compactness_worst",
+          "concavity_worst",
+          "concave points_worst",
+          "symmetry_worst",
+          "fractal_dimension_worst"
+        ],
+        "filename": "data.csv",
+        "id": "breast-cancer-wisconsin",
+        "id_column": "id",
+        "sha256": "1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33",
+        "target": "diagnosis",
+        "version": "sha256-1425d9affa78"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 3,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_GROUPING",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    }
+  },
+  "schema_version": 1
+}
