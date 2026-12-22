@@ -1,0 +1,975 @@
+{
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "runs": {
+    "0b541fab346ff5e01dc6ea4bc5ce2fffcaadf69230e409a1fda219d7d3dfa5b4": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      }
+    },
+    "115d768bf2ee8ff13a5b4f847ad2903cd82c44be9b20bb062aa83a141324731d": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "27c0d34a33b87466ebb7321004cef5f8ceb85582a99f2ad8f963ba1a255effd1": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "37e3548646c17b7e2452ef6c0ad787c5730e9ffad793f4cf5dfbd6737ea39e9c": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "6ff6dd7a600d95490612f56cefa6a2d277de722d5189fac3db55a4bb29bfbe6c": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      }
+    },
+    "705823c2b18f0c3bbc4643abc94b7bc5b52767226b3f35d9bfcfba25fe046060": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "727d49023bc6cdea808768bc05b083c349f0067dac71cc6883a084ae3003dcba": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        },
+        "party": 0
+      }
+    },
+    "af1e33399987d205e68c10f6f2ba4b7cf90cec492753fcffc00104782f174a0b": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    },
+    "e58ab00141f6ba72f918d0bf320a5d79d0be5ec47a0e1f97339c30345e6aa352": {
+      "dataset": {
+        "classes": [
+          "0",
+          "1"
+        ],
+        "csv": {
+          "delimiter": ",",
+          "ignored_columns": [
+            "attack_cat"
+          ],
+          "test_filename": "UNSW_NB15_testing-set.csv",
+          "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+        },
+        "features": [
+          "dur",
+          "proto",
+          "service",
+          "state",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sinpkt",
+          "dinpkt",
+          "sjit",
+          "djit",
+          "swin",
+          "stcpb",
+          "dtcpb",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "trans_depth",
+          "response_body_len",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm",
+          "is_ftp_login",
+          "ct_ftp_cmd",
+          "ct_flw_http_mthd",
+          "ct_src_ltm",
+          "ct_srv_dst",
+          "is_sm_ips_ports"
+        ],
+        "filename": "UNSW_NB15_training-set.csv",
+        "id": "unsw-nb15-binary",
+        "id_column": "id",
+        "preprocessing": {
+          "categorical": [
+            "proto",
+            "service",
+            "state"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "mean",
+          "scaling": "standard"
+        },
+        "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+        "target": "label",
+        "version": "sha256-734fe6642edf"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "official",
+        "test_fraction": 0
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "linear_svm",
+        "parameters": {
+          "C": 1.0,
+          "max_iter": 2000
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}

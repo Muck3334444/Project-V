@@ -1,0 +1,130 @@
+{
+  "fit_id": "33ccd06d9588d243da64fd04e348d813cb61cc7a86ad2c8f4e60da5cfcfb074e",
+  "label_access": "released_fit_labels",
+  "reused": false,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "0",
+        "1"
+      ],
+      "csv": {
+        "delimiter": ",",
+        "ignored_columns": [
+          "attack_cat"
+        ],
+        "test_filename": "UNSW_NB15_testing-set.csv",
+        "test_sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa"
+      },
+      "features": [
+        "dur",
+        "proto",
+        "service",
+        "state",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sttl",
+        "dttl",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sinpkt",
+        "dinpkt",
+        "sjit",
+        "djit",
+        "swin",
+        "stcpb",
+        "dtcpb",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "trans_depth",
+        "response_body_len",
+        "ct_srv_src",
+        "ct_state_ttl",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm",
+        "is_ftp_login",
+        "ct_ftp_cmd",
+        "ct_flw_http_mthd",
+        "ct_src_ltm",
+        "ct_srv_dst",
+        "is_sm_ips_ports"
+      ],
+      "filename": "UNSW_NB15_training-set.csv",
+      "id": "unsw-nb15-binary",
+      "id_column": "id",
+      "preprocessing": {
+        "categorical": [
+          "proto",
+          "service",
+          "state"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "mean",
+        "scaling": "standard"
+      },
+      "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+      "target": "label",
+      "version": "sha256-734fe6642edf"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "dur",
+      "sloss",
+      "dloss",
+      "sinpkt",
+      "swin",
+      "dtcpb",
+      "dwin",
+      "ackdat",
+      "ct_src_dport_ltm",
+      "ct_dst_src_ltm",
+      "is_ftp_login",
+      "ct_ftp_cmd",
+      "ct_src_ltm",
+      "is_sm_ips_ports"
+    ],
+    "fit_ids_sha256": "e6f1c575113a34953a937abdc970129ca05c2e711ab93cafba8fc9c5877fc550",
+    "label_holder": 0,
+    "model_seed": 609650590,
+    "trainer": {
+      "arm": "party_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 1
+    },
+    "version": 1
+  }
+}
