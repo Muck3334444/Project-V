@@ -1,0 +1,200 @@
+{
+  "attempt_id": "0961a9c8409544728f6e13bd5624c6b7",
+  "communication": "not_measured_local_simulation",
+  "cpu": "arm",
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "git_commit": "1c4d62ed7dcd5265b21d919eea8103ad68a527ef",
+  "host": "MacBook-Air-von-Alexander.local",
+  "host_memory_at_start": {
+    "available_bytes": null,
+    "reason": "Unsupported platform: darwin",
+    "source": null,
+    "total_bytes": null
+  },
+  "logical_cpus": 10,
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "protocol": null,
+  "run_id": "012a881f5646f7a16f9e7d7845a9ce0691516563434f498d56068ece046954ae",
+  "seeds": {
+    "hpo": 3670621101,
+    "inner_folds": 2125804816,
+    "model": 3724423411,
+    "partition": 2229469105,
+    "row_split": 2427786854,
+    "selection_split": 1232851481
+  },
+  "spec": {
+    "dataset": {
+      "classes": [
+        "NO",
+        ">30",
+        "<30"
+      ],
+      "csv": {
+        "delimiter": ",",
+        "group_column": "patient_nbr",
+        "ignored_columns": [
+          "patient_nbr"
+        ]
+      },
+      "features": [
+        "race",
+        "gender",
+        "age",
+        "weight",
+        "admission_type_id",
+        "discharge_disposition_id",
+        "admission_source_id",
+        "time_in_hospital",
+        "payer_code",
+        "medical_specialty",
+        "num_lab_procedures",
+        "num_procedures",
+        "num_medications",
+        "number_outpatient",
+        "number_emergency",
+        "number_inpatient",
+        "diag_1",
+        "diag_2",
+        "diag_3",
+        "number_diagnoses",
+        "max_glu_serum",
+        "A1Cresult",
+        "metformin",
+        "repaglinide",
+        "nateglinide",
+        "chlorpropamide",
+        "glimepiride",
+        "acetohexamide",
+        "glipizide",
+        "glyburide",
+        "tolbutamide",
+        "pioglitazone",
+        "rosiglitazone",
+        "acarbose",
+        "miglitol",
+        "troglitazone",
+        "tolazamide",
+        "examide",
+        "citoglipton",
+        "insulin",
+        "glyburide-metformin",
+        "glipizide-metformin",
+        "glimepiride-pioglitazone",
+        "metformin-rosiglitazone",
+        "metformin-pioglitazone",
+        "change",
+        "diabetesMed"
+      ],
+      "filename": "diabetic_data.csv",
+      "id": "diabetes-130-us-hospitals",
+      "id_column": "encounter_id",
+      "preprocessing": {
+        "categorical": [
+          "race",
+          "gender",
+          "age",
+          "weight",
+          "admission_type_id",
+          "discharge_disposition_id",
+          "admission_source_id",
+          "payer_code",
+          "medical_specialty",
+          "diag_1",
+          "diag_2",
+          "diag_3",
+          "max_glu_serum",
+          "A1Cresult",
+          "metformin",
+          "repaglinide",
+          "nateglinide",
+          "chlorpropamide",
+          "glimepiride",
+          "acetohexamide",
+          "glipizide",
+          "glyburide",
+          "tolbutamide",
+          "pioglitazone",
+          "rosiglitazone",
+          "acarbose",
+          "miglitol",
+          "troglitazone",
+          "tolazamide",
+          "examide",
+          "citoglipton",
+          "insulin",
+          "glyburide-metformin",
+          "glipizide-metformin",
+          "glimepiride-pioglitazone",
+          "metformin-rosiglitazone",
+          "metformin-pioglitazone",
+          "change",
+          "diabetesMed"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          "",
+          "?"
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "mean",
+        "onehot_min_frequency": 50,
+        "scaling": "standard"
+      },
+      "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+      "target": "readmitted",
+      "version": "sha256-0689e7ec0312"
+    },
+    "partition": {
+      "hybrid_weights": null,
+      "information_distribution": "UNCONTROLLED",
+      "label_holder": 0,
+      "parties": 5,
+      "semantic_groups": null,
+      "strategy": "CORRELATION_DISPERSION",
+      "target_weights": [],
+      "unit": "raw_feature_group"
+    },
+    "repeat": 123,
+    "split": {
+      "inner_folds": 3,
+      "selection_fraction": 0.2,
+      "strategy": "grouped",
+      "test_fraction": 0.2
+    },
+    "trainer": {
+      "arm": "label_holder_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 0
+    }
+  },
+  "threadpools": [
+    {
+      "filepath": "/Users/alexanderpatola/Development/Project-V/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "user_api": "openmp",
+      "version": null
+    }
+  ]
+}
