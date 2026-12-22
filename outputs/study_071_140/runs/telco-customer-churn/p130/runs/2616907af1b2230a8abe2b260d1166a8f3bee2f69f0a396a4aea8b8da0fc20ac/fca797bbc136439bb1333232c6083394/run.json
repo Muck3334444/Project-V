@@ -1,0 +1,133 @@
+{
+  "attempt_id": "fca797bbc136439bb1333232c6083394",
+  "communication": "not_applicable_central",
+  "cpu": "arm",
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "git_commit": "1c4d62ed7dcd5265b21d919eea8103ad68a527ef",
+  "host": "MacBook-Air-von-Alexander.local",
+  "host_memory_at_start": {
+    "available_bytes": null,
+    "reason": "Unsupported platform: darwin",
+    "source": null,
+    "total_bytes": null
+  },
+  "logical_cpus": 10,
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "protocol": null,
+  "run_id": "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac",
+  "seeds": {
+    "hpo": 1279035044,
+    "inner_folds": 2311576394,
+    "model": 2621768477,
+    "partition": 2311832298,
+    "row_split": 3695755042,
+    "selection_split": 862355821
+  },
+  "spec": {
+    "dataset": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "features": [
+        "gender",
+        "SeniorCitizen",
+        "Partner",
+        "Dependents",
+        "tenure",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "MonthlyCharges",
+        "TotalCharges"
+      ],
+      "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+      "id": "telco-customer-churn",
+      "id_column": "customerID",
+      "preprocessing": {
+        "categorical": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+      "target": "Churn",
+      "version": "sha256-88be4b93fbe0"
+    },
+    "partition": {
+      "parties": 1,
+      "strategy": "identity"
+    },
+    "repeat": 456,
+    "split": {
+      "inner_folds": 3,
+      "selection_fraction": 0.2,
+      "strategy": "stratified",
+      "test_fraction": 0.2
+    },
+    "trainer": {
+      "arm": "central",
+      "family": "xgboost",
+      "parameters": {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "n_estimators": 100
+      }
+    }
+  },
+  "threadpools": [
+    {
+      "filepath": "/Users/alexanderpatola/Development/Project-V/.venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "user_api": "openmp",
+      "version": null
+    }
+  ]
+}

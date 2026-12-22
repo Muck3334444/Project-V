@@ -1,0 +1,822 @@
+{
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "xgboost": "3.4.1"
+    },
+    "python": "3.12.16",
+    "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+  },
+  "runs": {
+    "2616907af1b2230a8abe2b260d1166a8f3bee2f69f0a396a4aea8b8da0fc20ac": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "392aa618c7299d4910d681241e837203270fb99bf9735bca719e4b317b2f2dfe": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "478630d4ee8161a6f38eda050419a81f4777f10c5d82f952f4f92a48a7134ff9": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "4f78485cdd0e436d88f672a68e6505b7b283cdfae89f2e7230a1092703eea975": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "6d182c16bb7b122e0d70eaed534090734af193e1ac9de0baa0419c48549039e1": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "705b05b1256d0a016076cc7a93d35c10610f32c4152dc9c925e7702b5914b31a": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 456,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "d32f9a0f7279dc9029f2a4599fa3433eca9212c40d184446809dba16c88dabe6": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 123,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "label_holder_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        },
+        "party": 0
+      }
+    },
+    "d9523ea10e5759aff83c52f32dccbaa114fa41e354f0393787804731fc837258": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "hybrid_weights": null,
+        "information_distribution": "UNCONTROLLED",
+        "label_holder": 0,
+        "parties": 2,
+        "semantic_groups": null,
+        "strategy": "CORRELATION_DISPERSION",
+        "target_weights": [],
+        "unit": "raw_feature_group"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "party_local",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    },
+    "f415e72f0f153f3382e1e3387840285088fa4b4d9bad3e9ca705f10ce7d71828": {
+      "dataset": {
+        "classes": [
+          "No",
+          "Yes"
+        ],
+        "features": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "tenure",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod",
+          "MonthlyCharges",
+          "TotalCharges"
+        ],
+        "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+        "id": "telco-customer-churn",
+        "id_column": "customerID",
+        "preprocessing": {
+          "categorical": [
+            "gender",
+            "SeniorCitizen",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+          ],
+          "categorical_fill": "<missing>",
+          "categorical_imputation": "most_frequent",
+          "categories": {},
+          "encoding": "onehot",
+          "missing_tokens": [
+            ""
+          ],
+          "numeric_fill": 0,
+          "numeric_imputation": "median",
+          "scaling": "standard"
+        },
+        "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+        "target": "Churn",
+        "version": "sha256-88be4b93fbe0"
+      },
+      "partition": {
+        "parties": 1,
+        "strategy": "identity"
+      },
+      "repeat": 42,
+      "split": {
+        "inner_folds": 3,
+        "selection_fraction": 0.2,
+        "strategy": "stratified",
+        "test_fraction": 0.2
+      },
+      "trainer": {
+        "arm": "central",
+        "family": "xgboost",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_depth": 6,
+          "n_estimators": 100
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}

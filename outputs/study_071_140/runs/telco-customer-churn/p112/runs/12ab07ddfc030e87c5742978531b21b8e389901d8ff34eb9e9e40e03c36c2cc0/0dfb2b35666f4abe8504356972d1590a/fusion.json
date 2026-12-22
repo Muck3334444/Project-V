@@ -1,0 +1,369 @@
+{
+  "rules": {
+    "backward_elimination": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "members": [
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 1.0
+        }
+      ],
+      "rule": "backward_elimination",
+      "selection_ensemble_macro_f1": 0.6704731978879706
+    },
+    "best_party": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "members": [
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 1.0
+        }
+      ],
+      "rule": "best_party",
+      "selection_ensemble_macro_f1": 0.6704731978879706,
+      "selection_macro_f1": [
+        {
+          "macro_f1": 0.6617488034385868,
+          "party": 0
+        },
+        {
+          "macro_f1": 0.6704731978879706,
+          "party": 1
+        },
+        {
+          "macro_f1": 0.6312790800180754,
+          "party": 2
+        },
+        {
+          "macro_f1": 0.4234860883797054,
+          "party": 3
+        },
+        {
+          "macro_f1": 0.4234860883797054,
+          "party": 4
+        }
+      ]
+    },
+    "cost_aware": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "cost_proxy": "fraction_of_parties",
+      "cost_weight": 0.05,
+      "members": [
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 1.0
+        }
+      ],
+      "normalized_cost": 0.2,
+      "rule": "cost_aware",
+      "selection_ensemble_macro_f1": 0.6704731978879706
+    },
+    "diversity_selection": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "diversity_weight": 0.05,
+      "error_disagreement": 0.17388218594748048,
+      "members": [
+        {
+          "model_id": "862c1571cb3ef6c4f21c6a2fdf07924510a7f44d4f114275077e8a39d56dad3a",
+          "party": 0,
+          "weight": 0.5
+        },
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 0.5
+        }
+      ],
+      "rule": "diversity_selection",
+      "selection_ensemble_macro_f1": 0.6686383662776851
+    },
+    "dynamic_selection": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "competence": [
+        [
+          0.8059440559440559,
+          0.5724907063197026
+        ],
+        [
+          0.8096069868995633,
+          0.5895522388059702
+        ],
+        [
+          0.7953321364452424,
+          0.49498327759197325
+        ],
+        [
+          0.7342310418143161,
+          0.5
+        ],
+        [
+          0.7342310418143161,
+          0.5
+        ]
+      ],
+      "dynamic_k": 3,
+      "members": [
+        {
+          "model_id": "862c1571cb3ef6c4f21c6a2fdf07924510a7f44d4f114275077e8a39d56dad3a",
+          "party": 0,
+          "weight": 0.2
+        },
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 0.2
+        },
+        {
+          "model_id": "87bd11592c6ad8f525f4e5c5cab9793ad9dc677569c005603f87a9cef3404895",
+          "party": 2,
+          "weight": 0.2
+        },
+        {
+          "model_id": "a3c20e3bacec50cfbe33a3feb8b3c843c6dcb4149594fbda4a4ac401a9aa0812",
+          "party": 3,
+          "weight": 0.2
+        },
+        {
+          "model_id": "a2cfda9e92c78912c2f922d7a8c61aef4b74bf6f2eff220e6f2fa0de1d4f0836",
+          "party": 4,
+          "weight": 0.2
+        }
+      ],
+      "rule": "dynamic_selection",
+      "selection_ensemble_macro_f1": 0.490342183317659
+    },
+    "equal_weights": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "members": [
+        {
+          "model_id": "862c1571cb3ef6c4f21c6a2fdf07924510a7f44d4f114275077e8a39d56dad3a",
+          "party": 0,
+          "weight": 0.2
+        },
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 0.2
+        },
+        {
+          "model_id": "87bd11592c6ad8f525f4e5c5cab9793ad9dc677569c005603f87a9cef3404895",
+          "party": 2,
+          "weight": 0.2
+        },
+        {
+          "model_id": "a3c20e3bacec50cfbe33a3feb8b3c843c6dcb4149594fbda4a4ac401a9aa0812",
+          "party": 3,
+          "weight": 0.2
+        },
+        {
+          "model_id": "a2cfda9e92c78912c2f922d7a8c61aef4b74bf6f2eff220e6f2fa0de1d4f0836",
+          "party": 4,
+          "weight": 0.2
+        }
+      ],
+      "rule": "equal_weights",
+      "selection_ensemble_macro_f1": 0.5405103721758835
+    },
+    "exhaustive_selection": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "evaluated_subsets": 31,
+      "members": [
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 1.0
+        }
+      ],
+      "rule": "exhaustive_selection",
+      "selection_ensemble_macro_f1": 0.6704731978879706
+    },
+    "forward_selection": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "members": [
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 1.0
+        }
+      ],
+      "rule": "forward_selection",
+      "selection_ensemble_macro_f1": 0.6704731978879706
+    },
+    "learned_weights": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "members": [
+        {
+          "model_id": "862c1571cb3ef6c4f21c6a2fdf07924510a7f44d4f114275077e8a39d56dad3a",
+          "party": 0,
+          "weight": 0.4999296203204208
+        },
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 0.5000703796795792
+        },
+        {
+          "model_id": "87bd11592c6ad8f525f4e5c5cab9793ad9dc677569c005603f87a9cef3404895",
+          "party": 2,
+          "weight": 4.935843781321903e-17
+        },
+        {
+          "model_id": "a3c20e3bacec50cfbe33a3feb8b3c843c6dcb4149594fbda4a4ac401a9aa0812",
+          "party": 3,
+          "weight": 7.609522063163578e-17
+        },
+        {
+          "model_id": "a2cfda9e92c78912c2f922d7a8c61aef4b74bf6f2eff220e6f2fa0de1d4f0836",
+          "party": 4,
+          "weight": 0.0
+        }
+      ],
+      "optimization": {
+        "converged": true,
+        "equal_selection_log_loss": 0.4749444563582228,
+        "iterations": 10,
+        "message": "Optimization terminated successfully",
+        "probability_floor": 2.220446049250313e-16,
+        "selection_log_loss": 0.4507738519802976,
+        "solver": "SLSQP"
+      },
+      "rule": "learned_weights",
+      "selection_ensemble_macro_f1": 0.6686383662776851
+    },
+    "stacking": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "coefficients": [
+        [
+          -1.3866676241148046,
+          1.4740340775800427,
+          -1.0445288937029282,
+          1.1318953471681668,
+          -0.19519671528823937,
+          0.28256316875347615,
+          -0.6315621072114759,
+          0.7189285606767165,
+          0.004795822497213847,
+          0.08257063096802514
+        ]
+      ],
+      "intercept": [
+        0.13452710558664804
+      ],
+      "members": [
+        {
+          "model_id": "862c1571cb3ef6c4f21c6a2fdf07924510a7f44d4f114275077e8a39d56dad3a",
+          "party": 0,
+          "weight": 0.2
+        },
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 0.2
+        },
+        {
+          "model_id": "87bd11592c6ad8f525f4e5c5cab9793ad9dc677569c005603f87a9cef3404895",
+          "party": 2,
+          "weight": 0.2
+        },
+        {
+          "model_id": "a3c20e3bacec50cfbe33a3feb8b3c843c6dcb4149594fbda4a4ac401a9aa0812",
+          "party": 3,
+          "weight": 0.2
+        },
+        {
+          "model_id": "a2cfda9e92c78912c2f922d7a8c61aef4b74bf6f2eff220e6f2fa0de1d4f0836",
+          "party": 4,
+          "weight": 0.2
+        }
+      ],
+      "meta_classes": [
+        0,
+        1
+      ],
+      "rule": "stacking",
+      "selection_ensemble_macro_f1": 0.6940526271200318
+    },
+    "threshold": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "members": [
+        {
+          "model_id": "862c1571cb3ef6c4f21c6a2fdf07924510a7f44d4f114275077e8a39d56dad3a",
+          "party": 0,
+          "weight": 0.3333333333333333
+        },
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 0.3333333333333333
+        },
+        {
+          "model_id": "87bd11592c6ad8f525f4e5c5cab9793ad9dc677569c005603f87a9cef3404895",
+          "party": 2,
+          "weight": 0.3333333333333333
+        }
+      ],
+      "relative_threshold": 0.9,
+      "rule": "threshold",
+      "selection_ensemble_macro_f1": 0.6414963519900261,
+      "threshold": 0.6034258780991735
+    },
+    "top_k": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "k": 1,
+      "members": [
+        {
+          "model_id": "c8f245d775b65be4bfda4698c284f4d7a0420d7403160538526426adf1ede8ae",
+          "party": 1,
+          "weight": 1.0
+        }
+      ],
+      "rule": "top_k",
+      "selection_ensemble_macro_f1": 0.6704731978879706
+    }
+  },
+  "run_id": "12ab07ddfc030e87c5742978531b21b8e389901d8ff34eb9e9e40e03c36c2cc0",
+  "selected_rule": "stacking",
+  "selection_criterion": "highest_selection_macro_f1_then_fewest_members_then_rule_name",
+  "selection_ids_sha256": "544ab404d1311f65f32af939765d62d721b7b731fc7e559c6f51a23556a1acce",
+  "skipped_rules": {},
+  "version": 1
+}

@@ -1,0 +1,132 @@
+{
+  "fit_id": "04770cbc0a9b7fa5c9e5783042bb423fa80e2aaa3ef9183d05d73a9bed13bab9",
+  "label_access": "holder",
+  "reused": true,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "features": [
+        "gender",
+        "SeniorCitizen",
+        "Partner",
+        "Dependents",
+        "tenure",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "MonthlyCharges",
+        "TotalCharges"
+      ],
+      "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+      "id": "telco-customer-churn",
+      "id_column": "customerID",
+      "preprocessing": {
+        "categorical": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+      "target": "Churn",
+      "version": "sha256-88be4b93fbe0"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "SeniorCitizen",
+      "Partner",
+      "PhoneService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "fit_ids_sha256": "2ecfb3b03725f79969768dba881ad44c793aa40f2ee6d88f92ab39f52f1b2604",
+    "label_holder": 0,
+    "model_seed": 609650590,
+    "prepared_features": [
+      "SeniorCitizen=0",
+      "SeniorCitizen=1",
+      "Partner=No",
+      "Partner=Yes",
+      "PhoneService=No",
+      "PhoneService=Yes",
+      "OnlineSecurity=No",
+      "OnlineSecurity=No internet service",
+      "OnlineSecurity=Yes",
+      "OnlineBackup=No",
+      "OnlineBackup=No internet service",
+      "OnlineBackup=Yes",
+      "StreamingMovies=No",
+      "StreamingMovies=No internet service",
+      "StreamingMovies=Yes",
+      "Contract=Month-to-month",
+      "Contract=One year",
+      "Contract=Two year",
+      "PaperlessBilling=No",
+      "PaperlessBilling=Yes",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "trainer": {
+      "arm": "label_holder_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 0
+    },
+    "version": 1
+  }
+}

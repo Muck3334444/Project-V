@@ -1,0 +1,132 @@
+{
+  "fit_id": "b9d5ed22db04f74fbd2811402675a7a630f757fe16852e38a06fb7ebd151f9e4",
+  "label_access": "released_fit_labels",
+  "reused": false,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "features": [
+        "gender",
+        "SeniorCitizen",
+        "Partner",
+        "Dependents",
+        "tenure",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "MonthlyCharges",
+        "TotalCharges"
+      ],
+      "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+      "id": "telco-customer-churn",
+      "id_column": "customerID",
+      "preprocessing": {
+        "categorical": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+      "target": "Churn",
+      "version": "sha256-88be4b93fbe0"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "Partner",
+      "Dependents",
+      "MultipleLines",
+      "OnlineSecurity",
+      "DeviceProtection",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "MonthlyCharges"
+    ],
+    "fit_ids_sha256": "6c84f7ce98884c32a6dab004bd46e26feeec06962c8d04a95c2b4d7f73a900d3",
+    "label_holder": 0,
+    "model_seed": 2621768477,
+    "prepared_features": [
+      "Partner=No",
+      "Partner=Yes",
+      "Dependents=No",
+      "Dependents=Yes",
+      "MultipleLines=No",
+      "MultipleLines=No phone service",
+      "MultipleLines=Yes",
+      "OnlineSecurity=No",
+      "OnlineSecurity=No internet service",
+      "OnlineSecurity=Yes",
+      "DeviceProtection=No",
+      "DeviceProtection=No internet service",
+      "DeviceProtection=Yes",
+      "StreamingMovies=No",
+      "StreamingMovies=No internet service",
+      "StreamingMovies=Yes",
+      "Contract=Month-to-month",
+      "Contract=One year",
+      "Contract=Two year",
+      "PaperlessBilling=No",
+      "PaperlessBilling=Yes",
+      "MonthlyCharges"
+    ],
+    "trainer": {
+      "arm": "party_local",
+      "family": "xgboost",
+      "parameters": {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "n_estimators": 100
+      },
+      "party": 1
+    },
+    "version": 1
+  }
+}

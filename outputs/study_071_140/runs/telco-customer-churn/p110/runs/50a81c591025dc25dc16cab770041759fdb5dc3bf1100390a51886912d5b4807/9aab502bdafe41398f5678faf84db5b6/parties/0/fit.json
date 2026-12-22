@@ -1,0 +1,129 @@
+{
+  "fit_id": "978171c845ae21d6f04900592df4c90308c72fc9cf5ef64a16842cceb761c653",
+  "label_access": "holder",
+  "reused": false,
+  "spec": {
+    "dataset": {
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "features": [
+        "gender",
+        "SeniorCitizen",
+        "Partner",
+        "Dependents",
+        "tenure",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "MonthlyCharges",
+        "TotalCharges"
+      ],
+      "filename": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+      "id": "telco-customer-churn",
+      "id_column": "customerID",
+      "preprocessing": {
+        "categorical": [
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod"
+        ],
+        "categorical_fill": "<missing>",
+        "categorical_imputation": "most_frequent",
+        "categories": {},
+        "encoding": "onehot",
+        "missing_tokens": [
+          ""
+        ],
+        "numeric_fill": 0,
+        "numeric_imputation": "median",
+        "scaling": "standard"
+      },
+      "sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+      "target": "Churn",
+      "version": "sha256-88be4b93fbe0"
+    },
+    "environment": {
+      "packages": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "xgboost": "3.4.1"
+      },
+      "python": "3.12.16",
+      "source_sha256": "babf3e31daf903a87f8c737b1509da79dbb6b4927bdeea5d827faf33768cf622"
+    },
+    "features": [
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "Contract",
+      "PaymentMethod"
+    ],
+    "fit_ids_sha256": "c457f2205d77765b6f8b1a830241bf89394809be3ae1d12a515cd1133d5631f2",
+    "label_holder": 0,
+    "model_seed": 3724423411,
+    "prepared_features": [
+      "InternetService=DSL",
+      "InternetService=Fiber optic",
+      "InternetService=No",
+      "OnlineSecurity=No",
+      "OnlineSecurity=No internet service",
+      "OnlineSecurity=Yes",
+      "OnlineBackup=No",
+      "OnlineBackup=No internet service",
+      "OnlineBackup=Yes",
+      "DeviceProtection=No",
+      "DeviceProtection=No internet service",
+      "DeviceProtection=Yes",
+      "TechSupport=No",
+      "TechSupport=No internet service",
+      "TechSupport=Yes",
+      "Contract=Month-to-month",
+      "Contract=One year",
+      "Contract=Two year",
+      "PaymentMethod=Bank transfer (automatic)",
+      "PaymentMethod=Credit card (automatic)",
+      "PaymentMethod=Electronic check",
+      "PaymentMethod=Mailed check"
+    ],
+    "trainer": {
+      "arm": "label_holder_local",
+      "family": "linear_svm",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000
+      },
+      "party": 0
+    },
+    "version": 1
+  }
+}
